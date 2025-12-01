@@ -11,6 +11,28 @@ const filterEl = document.querySelector(".filter");
 let allWorks = [];
 
 /* -------------------------------------------------
+   Init gallery on page load
+-------------------------------------------------- */
+export async function initGallery() {
+    console.log("initGallery : start");
+
+    try {
+        console.log("initGallery : load works");
+        allWorks = await getWorks();
+
+        renderGallery(allWorks);
+
+        console.log("initGallery : load categories");
+        const categories = await getCategories();
+
+        renderFilters(categories);
+    } 
+    catch (err) {
+        console.log("initGallery : ERROR", err);
+    }
+}
+
+/* -------------------------------------------------
    Render gallery
 -------------------------------------------------- */
 export function renderGallery(works) {
@@ -79,26 +101,4 @@ function renderFilters(categories) {
 
         filterEl.appendChild(btn);
     });
-}
-
-/* -------------------------------------------------
-   Init gallery on page load
--------------------------------------------------- */
-export async function initGallery() {
-    console.log("initGallery : start");
-
-    try {
-        console.log("initGallery : load works");
-        allWorks = await getWorks();
-
-        renderGallery(allWorks);
-
-        console.log("initGallery : load categories");
-        const categories = await getCategories();
-
-        renderFilters(categories);
-    } 
-    catch (err) {
-        console.log("initGallery : ERROR", err);
-    }
 }
